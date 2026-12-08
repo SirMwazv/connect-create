@@ -137,7 +137,7 @@ export default function Home({ persona, setPersona }) {
   const creators = useApi("/api/creators");
   const briefs = useApi("/api/briefs");
 
-  const featured = (creators.data || []).slice(0, 4);
+  const featured = (creators.data || []).slice(0, 3);
   const openBriefs = (briefs.data || []).filter((brief) => brief.status === "open").slice(0, 3);
   const points = persona === "brand" ? BRAND_POINTS : CREATOR_POINTS;
 

@@ -1,5 +1,6 @@
 import { useMemo, useState } from "react";
 import { useApi } from "../lib/api.js";
+import { money } from "../lib/format.js";
 import { CreatorCard, ErrorState, Icon, LOCATIONS, NICHES, PLATFORMS, Skeleton } from "../components/ui.jsx";
 
 export default function Creators() {
@@ -100,7 +101,7 @@ export default function Creators() {
 
       <div className="filter-sub">
         <label className="slider">
-          <span>Rate ceiling {new Intl.NumberFormat("en-ZA", { style: "currency", currency: "ZAR", maximumFractionDigits: 0 }).format(maxRate)}</span>
+          <span>Rate ceiling {money(maxRate)}</span>
           <input
             type="range"
             min="2500"

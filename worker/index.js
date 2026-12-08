@@ -156,7 +156,7 @@ async function route(request, env, url) {
     }
     const brief = await env.DB.prepare(
       `SELECT b.*, br.name AS brand_name, br.hue AS brand_hue, br.location AS brand_location,
-              br.values AS brand_values, br.audience AS brand_audience
+              br.brand_values AS brand_values, br.audience AS brand_audience
          FROM briefs b JOIN brands br ON br.id = b.brand_id WHERE b.id = ?`
     )
       .bind(id)
@@ -276,7 +276,7 @@ async function route(request, env, url) {
     return json({ ...thread, posts: posts.results });
   }
 
-  if (resource === "threads" && method === "POST") {
+  if (resource === "threads" && !id && method === "POST") {
     const body = await readBody(request);
     const title = str(body.title, 140);
     const bodyText = str(body.body, 4000);

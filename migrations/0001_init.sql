@@ -29,7 +29,7 @@ CREATE TABLE IF NOT EXISTS brands (
   name TEXT NOT NULL,
   industry TEXT NOT NULL,
   location TEXT NOT NULL,
-  values TEXT NOT NULL,
+  brand_values TEXT NOT NULL,
   audience TEXT NOT NULL,
   goals TEXT NOT NULL,
   hue INTEGER NOT NULL DEFAULT 200
@@ -124,13 +124,13 @@ INSERT INTO creator_work (id, creator_id, title, format, result, hue) VALUES
 ('w22','crl_lerato','Winter skin rescue live','TikTok Live','2.1M minutes watched',320);
 
 -- ----------------------------------------------------------------- brands
-INSERT INTO brands (id, name, industry, location, values, audience, goals, hue) VALUES
-('brd_lumo','Lumo Skincare','Beauty & Skincare','Cape Town','Clean formulas, transparent actives, dermatologist-reviewed','Women 22–35, sensitive-skin concern, metro South Africa','Build authority through education-led creators; 3 long-term ambassadors for 2027.'),
-('brd_kalahari','Kalahari Coffee','Food & Beverage','Johannesburg','Single-origin, direct trade, small-batch roasting','Home brewers 25–45, city professionals','Launch the cold-brew range with authentic morning-routine storytelling.'),
-('brd_northline','Northline Bank','Finance','Nairobi','Radical fee transparency, no fine print','SME owners and first-time savers, 24–40, East Africa','Explain real product value through credible, non-hype voices.'),
-('brd_vela','Vela Athletics','Fitness','Cape Town','Made for real bodies, durability over trend','Runners and gym-goers 20–40','Own the Comrades and parkrun conversation with community-led content.'),
-('brd_ubuntu','Ubuntu Homes','Home & DIY','Pretoria','Affordable living, rental-friendly design','First-time renters and young homeowners','Show that great interiors don''t need a renovation budget.'),
-('brd_orbit','Orbit Mobile','Tech & Gadgets','Lagos','Honest specs, long support cycles','Value-conscious smartphone buyers 18–35, West Africa','Launch-day credibility and a durable review cycle for the Orbit 7 series.');
+INSERT INTO brands (id, name, industry, location, brand_values, audience, goals, hue) VALUES
+('brd_lumo','Lumo Skincare','Beauty & Skincare','Cape Town','Clean formulas, transparent actives, dermatologist-reviewed','Women 22–35, sensitive-skin concern, metro South Africa','Build authority through education-led creators; 3 long-term ambassadors for 2027.',320),
+('brd_kalahari','Kalahari Coffee','Food & Beverage','Johannesburg','Single-origin, direct trade, small-batch roasting','Home brewers 25–45, city professionals','Launch the cold-brew range with authentic morning-routine storytelling.',25),
+('brd_northline','Northline Bank','Finance','Nairobi','Radical fee transparency, no fine print','SME owners and first-time savers, 24–40, East Africa','Explain real product value through credible, non-hype voices.',215),
+('brd_vela','Vela Athletics','Fitness','Cape Town','Made for real bodies, durability over trend','Runners and gym-goers 20–40','Own the Comrades and parkrun conversation with community-led content.',140),
+('brd_ubuntu','Ubuntu Homes','Home & DIY','Pretoria','Affordable living, rental-friendly design','First-time renters and young homeowners','Show that great interiors don''t need a renovation budget.',35),
+('brd_orbit','Orbit Mobile','Tech & Gadgets','Lagos','Honest specs, long support cycles','Value-conscious smartphone buyers 18–35, West Africa','Launch-day credibility and a durable review cycle for the Orbit 7 series.',265);
 
 -- ----------------------------------------------------------------- briefs
 INSERT INTO briefs (id, brand_id, title, niche, budget, timeline, deliverables, description, status, created_at) VALUES

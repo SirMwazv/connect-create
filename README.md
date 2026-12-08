@@ -2,7 +2,7 @@
 
 A marketplace that connects **brands** with **content creators**. Built as a working MVP from the Connect&Create business proposal: instead of a slide deck, a live product you can click through.
 
-**Live:** _deployment URL added after first deploy_
+**Live:** https://connect-create.mwazvitam.workers.dev
 
 ## What's in it
 

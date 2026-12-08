@@ -33,7 +33,7 @@ export default function Brands() {
             </div>
             <h2 className="brand-name">{brand.name}</h2>
             <p className="brand-location">{brand.location}</p>
-            <p className="brand-values">{brand.values}</p>
+            <p className="brand-values">{brand.brand_values}</p>
             <div className="brand-foot">
               <span>
                 <strong>{brand.open_briefs}</strong> open brief{brand.open_briefs === 1 ? "" : "s"}

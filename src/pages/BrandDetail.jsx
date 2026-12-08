@@ -48,7 +48,7 @@ export default function BrandDetail({ id }) {
       <div className="brand-facts">
         <div className="panel">
           <p className="panel-kicker">Values</p>
-          <p>{brand.values}</p>
+          <p>{brand.brand_values}</p>
         </div>
         <div className="panel">
           <p className="panel-kicker">Target audience</p>
