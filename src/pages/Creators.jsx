@@ -48,7 +48,7 @@ export default function Creators() {
   const filterCount = [niche, platform, location].filter(Boolean).length + (openOnly ? 1 : 0) + (q ? 1 : 0);
 
   return (
-    <section className="section shell">
+    <section className="page-section shell">
       <div className="page-head">
         <p className="kicker">Discover</p>
         <h1 className="page-title">Creators who can carry your brand.</h1>
@@ -130,7 +130,7 @@ export default function Creators() {
       </div>
 
       {loading && (
-        <div className="grid grid-creators">
+        <div className="cards-grid grid-creators">
           {Array.from({ length: 6 }).map((_, index) => (
             <div className="creator-card" key={index}>
               <Skeleton lines={3} />
@@ -149,7 +149,7 @@ export default function Creators() {
         </div>
       )}
       {!loading && results.length > 0 && (
-        <div className="grid grid-creators">
+        <div className="cards-grid grid-creators">
           {results.map((creator) => (
             <CreatorCard key={creator.id} creator={creator} />
           ))}

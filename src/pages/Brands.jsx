@@ -7,7 +7,7 @@ export default function Brands() {
   const { data, loading, error } = useApi("/api/brands");
 
   return (
-    <section className="section shell">
+    <section className="page-section shell">
       <div className="page-head">
         <p className="kicker">For creators</p>
         <h1 className="page-title">Brands that are actually hiring.</h1>
@@ -19,7 +19,7 @@ export default function Brands() {
 
       {loading && <Skeleton lines={5} />}
       {error && <ErrorState message={error} />}
-      <div className="grid grid-brands">
+      <div className="cards-grid grid-brands">
         {(data || []).map((brand) => (
           <Link to={`/brands/${brand.id}`} className="brand-card" key={brand.id}>
             <div className="brand-card-top">

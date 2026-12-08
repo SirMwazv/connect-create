@@ -104,7 +104,7 @@ export function Icon({ name, size = 18 }) {
 export function Avatar({ name, hue = 30, size = 48, square = false }) {
   return (
     <span
-      className={`avatar ${square ? "avatar-square" : ""}`}
+      className={`ava ${square ? "ava-square" : ""}`}
       style={{
         width: size,
         height: size,
@@ -131,8 +131,8 @@ export function Verified({ show }) {
 
 export function Badge({ children, tone = "neutral", dot = false }) {
   return (
-    <span className={`badge badge-${tone}`}>
-      {dot && <span className="badge-dot" />}
+    <span className={`tag tag-${tone}`}>
+      {dot && <span className="tag-dot" />}
       {children}
     </span>
   );
@@ -272,11 +272,11 @@ export function ScoreBar({ score }) {
 
 export function Field({ label, hint, error, children }) {
   return (
-    <label className="field">
-      <span className="field-label">{label}</span>
+    <label className="form-row">
+      <span className="form-label">{label}</span>
       {children}
-      {hint && !error && <span className="field-hint">{hint}</span>}
-      {error && <span className="field-error">{error}</span>}
+      {hint && !error && <span className="form-hint">{hint}</span>}
+      {error && <span className="form-msg">{error}</span>}
     </label>
   );
 }

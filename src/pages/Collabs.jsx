@@ -51,7 +51,7 @@ export default function Collabs() {
   };
 
   return (
-    <section className="section shell">
+    <section className="page-section shell">
       <div className="page-head">
         <p className="kicker">Collaborations</p>
         <h1 className="page-title">Every partnership, one pipeline.</h1>
@@ -138,7 +138,7 @@ export default function Collabs() {
         ))}
       </div>
 
-      <div className="panel pipeline-note">
+      <div className="pane pipeline-note">
         <Badge tone="accent">Demo tip</Badge>
         <p>
           Invite more creators from any <Link to="/briefs">brief</Link> page, then move them

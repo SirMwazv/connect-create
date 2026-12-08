@@ -42,7 +42,7 @@ export default function NewBrief() {
   const brandList = brands.data || [];
 
   return (
-    <section className="section shell">
+    <section className="page-section shell">
       <div className="page-head narrow">
         <p className="kicker">Post a brief</p>
         <h1 className="page-title">Describe the work. Get matched.</h1>
@@ -76,7 +76,7 @@ export default function NewBrief() {
             />
           </Field>
 
-          <div className="field-row">
+          <div className="form-grid">
             <Field label="Niche">
               <select name="niche" value={form.niche} onChange={set("niche")}>
                 {NICHES.map((item) => (
@@ -132,8 +132,8 @@ export default function NewBrief() {
         </div>
 
         <aside className="brief-form-side">
-          <div className="panel panel-tinted">
-            <p className="panel-kicker">What happens next</p>
+          <div className="pane pane-tinted">
+            <p className="pane-kicker">What happens next</p>
             <ol className="steps-mini">
               <li>Your brief appears in the open feed immediately.</li>
               <li>Match scores rank creators by niche, city, budget fit and availability.</li>

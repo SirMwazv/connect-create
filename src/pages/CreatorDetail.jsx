@@ -24,14 +24,14 @@ export default function CreatorDetail({ id }) {
 
   if (loading) {
     return (
-      <section className="section shell">
+      <section className="page-section shell">
         <Skeleton lines={6} />
       </section>
     );
   }
   if (error || !creator) {
     return (
-      <section className="section shell">
+      <section className="page-section shell">
         <ErrorState message={error || "Creator not found"} />
         <Link to="/creators" className="btn btn-ink">
           Back to creators
@@ -63,7 +63,7 @@ export default function CreatorDetail({ id }) {
   };
 
   return (
-    <section className="section shell">
+    <section className="page-section shell">
       <button type="button" className="back-link" onClick={() => navigate("/creators")}>
         ← All creators
       </button>
@@ -103,13 +103,13 @@ export default function CreatorDetail({ id }) {
 
       <div className="profile-grid">
         <div className="profile-main">
-          <div className="panel">
-            <h2 className="panel-title">About</h2>
+          <div className="pane">
+            <h2 className="pane-title">About</h2>
             <p className="profile-bio">{creator.bio}</p>
           </div>
 
-          <div className="panel">
-            <h2 className="panel-title">Portfolio</h2>
+          <div className="pane">
+            <h2 className="pane-title">Portfolio</h2>
             <div className="work-grid">
               {creator.work.map((work) => (
                 <article
@@ -127,8 +127,8 @@ export default function CreatorDetail({ id }) {
             </div>
           </div>
 
-          <div className="panel">
-            <h2 className="panel-title">Collaboration activity</h2>
+          <div className="pane">
+            <h2 className="pane-title">Collaboration activity</h2>
             {creator.collabs.length === 0 ? (
               <p className="muted">No collaborations yet — invite this creator to a brief.</p>
             ) : (
@@ -152,8 +152,8 @@ export default function CreatorDetail({ id }) {
         </div>
 
         <aside className="profile-side">
-          <div className="panel panel-tinted">
-            <p className="panel-kicker">Rate card</p>
+          <div className="pane pane-tinted">
+            <p className="pane-kicker">Rate card</p>
             <p className="rate-big">
               {money(creator.rate_min)} <span>–</span> {money(creator.rate_max)}
             </p>
@@ -171,8 +171,8 @@ export default function CreatorDetail({ id }) {
             </ul>
           </div>
 
-          <div className="panel">
-            <p className="panel-kicker">Invite to a brief</p>
+          <div className="pane">
+            <p className="pane-kicker">Invite to a brief</p>
             <form onSubmit={invite} className="invite-form">
               <select
                 value={briefId}
@@ -215,7 +215,7 @@ export default function CreatorDetail({ id }) {
                 </Link>
               </p>
             )}
-            {inviteError && <p className="field-error">{inviteError}</p>}
+            {inviteError && <p className="form-msg">{inviteError}</p>}
           </div>
         </aside>
       </div>

@@ -1,314 +1,450 @@
 import { Link } from "../lib/router.jsx";
 import { useApi } from "../lib/api.js";
-import { money, compact } from "../lib/format.js";
-import { Avatar, Badge, BriefCard, CreatorCard, Icon, SectionHead } from "../components/ui.jsx";
+import { initials, money, tint, tintStrong } from "../lib/format.js";
+import { Icon } from "../components/ui.jsx";
 
-const BRAND_POINTS = [
-  ["Access to diverse creators", "Filter by niche, city, platform and budget — not by who you already know."],
-  ["Streamlined project management", "One brief, one pipeline. Every creator, status and deliverable in view."],
-  ["Enhanced brand visibility", "Creators publish to audiences that already trust them."],
-  ["Larger audience reach", "Stack collaborations across niches instead of betting on one voice."],
-];
-
-const CREATOR_POINTS = [
-  ["Expanded collaboration opportunities", "Open briefs with real budgets, posted by brands actively hiring."],
-  ["Transparent communication", "Rates, timelines and deliverables agreed before the work starts."],
-  ["Inspiration through community", "Ask about pricing, contracts and pitching in the forums."],
-  ["Growth in your sphere of influence", "Long-term collaborations, not one-off posts."],
-];
-
-function Hero({ persona, setPersona, stats }) {
+function CreatorRow({ creator }) {
   return (
-    <section className="hero">
-      <div className="shell hero-grid">
-        <div className="hero-copy">
-          <p className="kicker">
-            <span className="kicker-dot" /> Zimbabwe's creator economy, connected
-          </p>
-          <h1 className="hero-title">
-            Where brands meet the creators who{" "}
-            <em>move&nbsp;people.</em>
-          </h1>
-          <p className="hero-sub">
-            {persona === "brand"
-              ? "Find vetted creators by niche, city and budget — from Harare to Victoria Falls — post a brief in minutes, and track every collaboration from first invite to final invoice."
-              : "Get discovered by Zimbabwean brands that are hiring right now. Show your work, publish your USD rates, and run every collaboration without chasing email."}
-          </p>
-          <div className="hero-actions">
-            <Link to={persona === "brand" ? "/creators" : "/briefs"} className="btn btn-ink">
-              {persona === "brand" ? "Find a creator" : "Browse open briefs"}
-              <Icon name="arrow" size={16} />
-            </Link>
-            <Link to="/briefs/new" className="btn btn-ghost">
-              Post a brief
-            </Link>
-          </div>
-          <div className="hero-stats">
-            <div>
-              <strong>{stats?.creators ?? "—"}</strong>
-              <span>vetted creators</span>
-            </div>
-            <div>
-              <strong>{stats?.open_briefs ?? "—"}</strong>
-              <span>open briefs</span>
-            </div>
-            <div>
-              <strong>{stats ? money(stats.open_value) : "—"}</strong>
-              <span>budget on the table</span>
-            </div>
-          </div>
-          <div className="persona-notes">
-            <span className="persona-notes-label">Built for both sides</span>
-            <div className="persona-switch">
-              <button
-                type="button"
-                className={persona === "brand" ? "is-on" : ""}
-                onClick={() => setPersona("brand")}
-              >
-                I&apos;m a brand
-              </button>
-              <button
-                type="button"
-                className={persona === "creator" ? "is-on" : ""}
-                onClick={() => setPersona("creator")}
-              >
-                I&apos;m a creator
-              </button>
-            </div>
-          </div>
-        </div>
-
-        <div className="hero-art" aria-hidden="true">
-          <div className="hero-card hero-card-back">
-            <div className="hero-card-row">
-              <Avatar name="Rudo Chikafu" hue={30} size={40} />
-              <div>
-                <p className="hero-card-name">Rudo Chikafu</p>
-                <p className="hero-card-meta">Food & Recipes · Harare</p>
-              </div>
-            </div>
-            <div className="hero-card-bars">
-              <span style={{ width: "86%" }} />
-              <span style={{ width: "64%" }} />
-              <span style={{ width: "74%" }} />
-            </div>
-          </div>
-
-          <div className="hero-card hero-card-front">
-            <div className="hero-card-row">
-              <Avatar name="Thandiwe Moyo" hue={18} size={44} />
-              <div>
-                <p className="hero-card-name">Thandiwe Moyo</p>
-                <p className="hero-card-meta">Fashion & Style · Harare</p>
-              </div>
-              <span className="hero-match">92% match</span>
-            </div>
-            <div className="hero-portfolio">
-              <span style={{ background: "hsl(18 62% 82%)" }} />
-              <span style={{ background: "hsl(38 55% 80%)" }} />
-              <span style={{ background: "hsl(2 45% 80%)" }} />
-              <span style={{ background: "hsl(24 35% 76%)" }} />
-            </div>
-            <div className="hero-card-tags">
-              <Badge tone="green" dot>
-                Open · 2 slots
-              </Badge>
-              <Badge tone="neutral">184K followers</Badge>
-            </div>
-          </div>
-
-          <div className="hero-chip hero-chip-brief">
-            <Icon name="briefcase" size={15} />
-            <span>3 creators shortlisted</span>
-          </div>
-          <div className="hero-chip hero-chip-paid">
-            <Icon name="check" size={15} />
-            <span>Invoice paid</span>
-          </div>
-        </div>
+    <div className="cc-row">
+      <span
+        className="cc-ava"
+        style={{
+          background: tint(creator.hue, 55, 90),
+          color: tintStrong(creator.hue, 45, 28),
+        }}
+        aria-hidden="true"
+      >
+        {initials(creator.name)}
+      </span>
+      <div className="cc-row__id">
+        <b>{creator.name}</b>
+        <small>
+          {creator.niche} · {creator.location}
+        </small>
       </div>
-    </section>
+      <span className="cc-row__rate">
+        {money(creator.rate_min)}–{money(creator.rate_max)}
+      </span>
+      <span className={`cc-chip ${creator.availability.toLowerCase().startsWith("open") ? "cc-chip--ok" : ""}`}>
+        {creator.availability}
+      </span>
+    </div>
   );
 }
 
-export default function Home({ persona, setPersona }) {
+export default function Home() {
   const stats = useApi("/api/stats");
   const creators = useApi("/api/creators");
-  const briefs = useApi("/api/briefs");
+  const brief = useApi("/api/briefs/brf_nhaka");
+  const threads = useApi("/api/threads");
 
-  const featured = (creators.data || []).slice(0, 3);
-  const openBriefs = (briefs.data || []).filter((brief) => brief.status === "open").slice(0, 3);
-  const points = persona === "brand" ? BRAND_POINTS : CREATOR_POINTS;
+  const list = creators.data || [];
+  const heroCreators = list.slice(0, 4);
+  const appCreators = list.slice(0, 6);
+  const matches = (brief.data?.matches || []).slice(0, 4);
+  const briefTitle = brief.data?.title || "December barrier-repair campaign";
+  const briefBudget = brief.data?.budget ?? 4500;
+  const briefBrand = brief.data?.brand_name || "Nhaka Skincare";
+
+  const openValue = stats.data ? money(stats.data.open_value) : "$25,200";
+  const creatorCount = stats.data?.creators ?? 15;
+  const openBriefs = stats.data?.open_briefs ?? 6;
 
   return (
     <>
-      <Hero persona={persona} setPersona={setPersona} stats={stats.data} />
+      <section className="hero hero--collage" data-enter aria-labelledby="hero-h">
+        <div className="wrap">
+          <div className="hero-text grid hero__grid">
+            <div className="hero__text span-5">
+              <h1 id="hero-h">Creator marketplace in Zimbabwe</h1>
+              <p className="hero__lead">
+                Post a brief in minutes, compare creators by niche, city and USD rate, and track
+                each collaboration from invite to paid invoice.
+              </p>
+              <div className="btn-row">
+                <Link className="btn btn--primary" to="/briefs/new">
+                  Post a brief
+                </Link>
+                <Link className="btn btn--secondary" to="/creators">
+                  Find a creator
+                </Link>
+              </div>
+              <p className="hero__proof">
+                {creatorCount} creators and {openValue} in open briefs across Zimbabwe.
+              </p>
+            </div>
 
-      <section className="marquee">
-        <div className="shell marquee-inner">
-          <span>Built for</span>
-          <strong>beauty</strong>
-          <span>·</span>
-          <strong>fitness</strong>
-          <span>·</span>
-          <strong>fintech</strong>
-          <span>·</span>
-          <strong>food</strong>
-          <span>·</span>
-          <strong>gaming</strong>
-          <span>·</span>
-          <strong>home</strong>
-          <span>·</span>
-          <strong>tourism</strong>
-        </div>
-      </section>
+            <div
+              className="hero__art span-6 start-7"
+              role="img"
+              aria-label="Connect&Create's creator list showing rates and availability, with a shortlist card over it"
+            >
+              <div className="ly-piece ly-piece--main cc-win ui" aria-hidden="true">
+                <div className="cc-win__bar">
+                  <span className="cc-win__dots">
+                    <i />
+                    <i />
+                    <i />
+                  </span>
+                  <span>Connect&amp;Create · Creators</span>
+                </div>
+                <div className="cc-win__body">
+                  <div className="cc-win__side">
+                    <span className="is-on">Creators</span>
+                    <span>Briefs</span>
+                    <span>Pipeline</span>
+                    <span>Community</span>
+                    <span className="cc-win__side-label">Filters</span>
+                    <span>Harare</span>
+                    <span>USD rates</span>
+                  </div>
+                  <div className="cc-win__main">
+                    <div className="cc-win__head">
+                      <h4>Creators</h4>
+                      <span className="cc-chip">{creatorCount} profiles</span>
+                    </div>
+                    <div className="cc-search">Search niche, city or rate…</div>
+                    <div className="cc-rows">
+                      {heroCreators.map((creator) => (
+                        <CreatorRow creator={creator} key={creator.id} />
+                      ))}
+                    </div>
+                  </div>
+                </div>
+              </div>
 
-      <section className="section shell">
-        <SectionHead
-          kicker="Discover"
-          title="Creators with proof, not just follower counts."
-          sub="Every profile carries niche, city, platform, rates and availability. Filter down in seconds."
-          action={
-            <Link to="/creators" className="text-link">
-              All creators <Icon name="arrow" size={15} />
-            </Link>
-          }
-        />
-        <div className="grid grid-creators">
-          {featured.map((creator) => (
-            <CreatorCard key={creator.id} creator={creator} />
-          ))}
-        </div>
-      </section>
-
-      <section className="section shell">
-        <SectionHead
-          kicker="Open briefs"
-          title="Brands are hiring this week."
-          sub="Real budgets, clear deliverables. Apply as a creator, or post one of your own."
-          action={
-            <Link to="/briefs" className="text-link">
-              All briefs <Icon name="arrow" size={15} />
-            </Link>
-          }
-        />
-        <div className="grid grid-briefs">
-          {openBriefs.map((brief) => (
-            <BriefCard key={brief.id} brief={brief} />
-          ))}
-        </div>
-      </section>
-
-      <section className="section shell">
-        <SectionHead
-          kicker="How it works"
-          title="From scouting to paid, in one pipeline."
-          sub="The same object moves through discovery, brief, collaboration and payment — nothing gets lost in a DM."
-        />
-        <div className="steps">
-          <div className="step">
-            <span className="step-num">01</span>
-            <h3>Discover</h3>
-            <p>Search creators by niche, location, platform and rate. Check portfolio proof before you reach out.</p>
-          </div>
-          <div className="step">
-            <span className="step-num">02</span>
-            <h3>Brief</h3>
-            <p>Publish a brief with budget, timeline and deliverables. Match scores rank the creators most likely to say yes.</p>
-          </div>
-          <div className="step">
-            <span className="step-num">03</span>
-            <h3>Collaborate</h3>
-            <p>Move each partnership through Invited, Negotiating, In progress, Delivered and Paid — with shared visibility.</p>
-          </div>
-        </div>
-      </section>
-
-      <section className="section shell">
-        <div className="split">
-          <div className="split-intro">
-            <p className="kicker">Why it works</p>
-            <h2 className="section-title">
-              Two sides, one honest <em>market.</em>
-            </h2>
-            <p className="section-sub">
-              {persona === "brand"
-                ? "Businesses get reach they can measure and creators they can trust."
-                : "Creators get briefs with budgets attached, and terms agreed before the first post."}
-            </p>
-            <div className="persona-switch persona-switch-lg">
-              <button
-                type="button"
-                className={persona === "brand" ? "is-on" : ""}
-                onClick={() => setPersona("brand")}
-              >
-                For brands
-              </button>
-              <button
-                type="button"
-                className={persona === "creator" ? "is-on" : ""}
-                onClick={() => setPersona("creator")}
-              >
-                For creators
-              </button>
+              <div className="ly-piece ly-piece--note cc-note" aria-hidden="true">
+                <div className="cc-note__head">
+                  <span>Shortlist</span>
+                  <span className="cc-chip cc-chip--ok">3 invited</span>
+                </div>
+                <p className="cc-note__title">{briefTitle}</p>
+                <div className="cc-note__line">
+                  <span>Budget</span>
+                  <b>{money(briefBudget)}</b>
+                </div>
+                <div className="cc-note__line">
+                  <span>Brand</span>
+                  <b>{briefBrand}</b>
+                </div>
+                <div className="cc-note__line">
+                  <span>In pipeline</span>
+                  <b>{openBriefs} open briefs</b>
+                </div>
+              </div>
             </div>
           </div>
-          <div className="points">
-            {points.map(([title, copy]) => (
-              <div className="point" key={title}>
-                <span className="point-mark">
-                  <Icon name="check" size={14} />
-                </span>
-                <div>
-                  <h3>{title}</h3>
-                  <p>{copy}</p>
+        </div>
+      </section>
+
+      <section className="section" id="product" aria-labelledby="product-h">
+        <div className="wrap">
+          <div className="cc-head grid">
+            <h2 id="product-h" className="span-5">
+              Every creator, brief and status in one window.
+            </h2>
+            <div className="span-6 start-7 cc-head-aside">
+              <p>
+                The list holds every profile, the open item holds its match for your brief. Scores
+                weigh niche, city, budget fit and availability, so you invite the creators who can
+                say yes.
+              </p>
+              <Link className="link" to="/creators">
+                Browse all creators
+              </Link>
+            </div>
+          </div>
+
+          <div
+            className="cc-app ui" data-visual
+            role="img"
+            aria-label="The Connect&Create app: a list of creators beside an open brief with ranked matches"
+          >
+            <div className="cc-app__pane cc-app__pane--list">
+              <div className="cc-app__bar">
+                <span>Creators</span>
+                <span className="cc-chip">{creatorCount}</span>
+              </div>
+              <div className="cc-app__rows">
+                {appCreators.map((creator) => (
+                  <div className="cc-app__row" key={creator.id}>
+                    <span
+                      className="cc-ava cc-ava--sm"
+                      style={{
+                        background: tint(creator.hue, 55, 90),
+                        color: tintStrong(creator.hue, 45, 28),
+                      }}
+                      aria-hidden="true"
+                    >
+                      {initials(creator.name)}
+                    </span>
+                    <div>
+                      <b>{creator.name}</b>
+                      <small>
+                        {creator.niche} · {creator.location}
+                      </small>
+                    </div>
+                    <span className="cc-app__rate">{money(creator.rate_min)}</span>
+                  </div>
+                ))}
+              </div>
+            </div>
+
+            <div className="cc-app__pane cc-app__pane--open">
+              <div className="cc-brief">
+                <div className="cc-brief__head">
+                  <div>
+                    <p className="cc-brief__brand">{briefBrand}</p>
+                    <h3>{briefTitle}</h3>
+                  </div>
+                  <div className="cc-brief__budget">
+                    <span>Budget</span>
+                    <b>{money(briefBudget)}</b>
+                  </div>
                 </div>
+                <div className="cc-brief__meta">
+                  <span>6 weeks</span>
+                  <span>Usage rights 90 days</span>
+                  <span>{brief.data?.niche || "Beauty & Skincare"}</span>
+                </div>
+                <div className="cc-brief__matches">
+                  <p className="t-label">Matched creators</p>
+                  {matches.map((match) => (
+                    <div className="cc-match" key={match.creator.id}>
+                      <span
+                        className="cc-ava cc-ava--sm"
+                        style={{
+                          background: tint(match.creator.hue, 55, 90),
+                          color: tintStrong(match.creator.hue, 45, 28),
+                        }}
+                        aria-hidden="true"
+                      >
+                        {initials(match.creator.name)}
+                      </span>
+                      <div className="cc-match__body">
+                        <div className="cc-match__top">
+                          <b>{match.creator.name}</b>
+                          <span>{match.creator.location}</span>
+                        </div>
+                        <div className="cc-bar">
+                          <span style={{ width: `${match.score}%` }} />
+                        </div>
+                        <small>{match.reasons.slice(0, 2).join(" · ")}</small>
+                      </div>
+                      <span className="cc-chip">{match.score}%</span>
+                    </div>
+                  ))}
+                  {matches.length === 0 && (
+                    <p className="t-small muted">Loading matches…</p>
+                  )}
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section className="section" id="features" aria-labelledby="features-h">
+        <div className="wrap">
+          <div className="section-head">
+            <h2 id="features-h">Four things a brand can do on the first visit.</h2>
+          </div>
+          <div className="grid cc-features">
+            <article className="cc-feature span-3">
+              <h3>Creator filters for niche, city and rate</h3>
+              <p>Niche, city, platform, availability and a USD rate ceiling, all on one bar.</p>
+              <div className="panel cc-frag">
+                <div className="cc-chips">
+                  <span className="cc-chip cc-chip--on">Harare</span>
+                  <span className="cc-chip">Bulawayo</span>
+                  <span className="cc-chip">Victoria Falls</span>
+                  <span className="cc-chip">Remote</span>
+                </div>
+                <div className="cc-slider">
+                  <span>Rate ceiling</span>
+                  <b>$600</b>
+                </div>
+                <div className="cc-track">
+                  <span style={{ width: "62%" }} />
+                </div>
+              </div>
+              <Link className="link cc-card-link" to="/creators">
+                Filter creators
+              </Link>
+            </article>
+
+            <article className="cc-feature span-3">
+              <h3>Creator briefs with a USD budget</h3>
+              <p>Budget, timeline and deliverables, visible to creators the moment you post.</p>
+              <div className="panel cc-frag">
+                <div className="cc-frag__head">
+                  <span className="cc-brief__brand">{briefBrand}</span>
+                  <span className="cc-chip">Open</span>
+                </div>
+                <p className="cc-frag__title">{briefTitle}</p>
+                <div className="cc-frag__row">
+                  <span>Budget</span>
+                  <b>{money(briefBudget)}</b>
+                </div>
+                <div className="cc-frag__row">
+                  <span>Timeline</span>
+                  <b>6 weeks</b>
+                </div>
+              </div>
+              <Link className="link cc-card-link" to="/briefs/new">
+                Publish a brief
+              </Link>
+            </article>
+
+            <article className="cc-feature span-3">
+              <h3>Creator match scores</h3>
+              <p>A score from niche, city, budget fit and availability, before you send anything.</p>
+              <div className="panel cc-frag">
+                {matches.slice(0, 2).map((match) => (
+                  <div className="cc-match cc-match--sm" key={`frag-${match.creator.id}`}>
+                    <div className="cc-match__body">
+                      <div className="cc-match__top">
+                        <b>{match.creator.name}</b>
+                        <span>{match.score}%</span>
+                      </div>
+                      <div className="cc-bar">
+                        <span style={{ width: `${match.score}%` }} />
+                      </div>
+                    </div>
+                  </div>
+                ))}
+                {matches.length === 0 && <p className="t-small muted">Match scores load with the brief.</p>}
+              </div>
+              <Link className="link cc-card-link" to="/briefs/brf_nhaka">
+                Read the brief
+              </Link>
+            </article>
+
+            <article className="cc-feature span-3">
+              <h3>Creator collaboration stages</h3>
+              <p>Five stages on one board, each change written to the database.</p>
+              <div className="panel cc-frag">
+                <div className="cc-stages">
+                  <span>Invited</span>
+                  <span>Negotiating</span>
+                  <span>In progress</span>
+                  <span>Delivered</span>
+                  <span>Paid</span>
+                </div>
+                <div className="cc-frag__row">
+                  <span>In pipeline</span>
+                  <b>{stats.data?.collabs ?? 6}</b>
+                </div>
+              </div>
+              <Link className="link cc-card-link" to="/collabs">
+                Open the pipeline
+              </Link>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section className="section" id="statement" data-moment="liquid-type" aria-labelledby="statement-h">
+        <div className="wrap">
+          <h2 id="statement-h" className="mo-lt__type">
+            Matched creators.
+          </h2>
+          <p className="cc-statement__sub">
+            Matching runs on the server from niche, city, budget fit and availability, before
+            anyone sends an email.
+          </p>
+          <div className="cc-factors">
+            {[
+              ["Niche match", 40],
+              ["Same city", 20],
+              ["Rate fits the budget", 25],
+              ["Open availability", 15],
+            ].map(([label, points]) => (
+              <div className="cc-factor" key={label}>
+                <span>{label}</span>
+                <b>+{points}</b>
+              </div>
+            ))}
+          </div>
+          <div className="cc-statement__matches">
+            {matches.slice(0, 3).map((match) => (
+              <div className="cc-statement__match" key={`score-${match.creator.id}`}>
+                <b>{match.creator.name}</b>
+                <span>{match.creator.niche} · {match.creator.location}</span>
+                <div className="cc-bar"><span style={{ width: `${match.score}%` }} /></div>
+                <em>{match.score}%</em>
               </div>
             ))}
           </div>
         </div>
       </section>
 
-      <section className="shell">
-        <div className="cta-band">
-          <div>
-            <p className="kicker kicker-light">Ready when you are</p>
-            <h2>
-              Post a brief, get matched, <em>start creating.</em>
-            </h2>
-            <p>
-              The demo is live and wired to a real database — create a brief, invite a creator and
-              move it through the pipeline.
-            </p>
-          </div>
-          <div className="cta-band-actions">
-            <Link to="/briefs/new" className="btn btn-paper">
-              Post a brief
-            </Link>
-            <Link to="/collabs" className="btn btn-outline-light">
-              See the pipeline
+      <section className="section" id="community" aria-labelledby="community-h">
+        <div className="wrap">
+          <div className="section-head--split">
+            <div>
+              <h2 id="community-h">Where creators compare rates and contracts.</h2>
+              <p className="t-lead">
+                Pricing, usage rights and late payments, answered by people doing the work.
+              </p>
+            </div>
+            <Link className="link" to="/community">
+              Open community
             </Link>
           </div>
-        </div>
-      </section>
-
-      <section className="section shell">
-        <div className="mini-stats">
-          <div>
-            <span className="mini-stat-value">{stats ? compact(stats.open_value) : "—"}</span>
-            <span className="mini-stat-label">USD in open briefs</span>
-          </div>
-          <div>
-            <span className="mini-stat-value">{stats?.brands ?? "—"}</span>
-            <span className="mini-stat-label">brands hiring</span>
-          </div>
-          <div>
-            <span className="mini-stat-value">{stats?.collabs ?? "—"}</span>
-            <span className="mini-stat-label">live collaborations</span>
-          </div>
-          <div>
-            <span className="mini-stat-value">{stats?.threads ?? "—"}</span>
-            <span className="mini-stat-label">community threads</span>
+          <div className="grid cc-community">
+            <div className="cc-threads">
+              {(threads.data || []).slice(0, 3).map((thread) => (
+                <Link className="cc-thread" to={`/community/${thread.id}`} key={thread.id}>
+                  <div>
+                    <span className="cc-chip">{thread.category}</span>
+                    <p className="cc-thread__title">{thread.title}</p>
+                    <p>{thread.body}</p>
+                  </div>
+                  <div className="cc-thread__count">
+                    <b>{thread.reply_count}</b>
+                    <span>replies</span>
+                  </div>
+                </Link>
+              ))}
+              {!threads.data && <p className="t-small muted">Loading threads…</p>}
+            </div>
+            <aside
+              className="cc-reply card"
+              role="img"
+              aria-label="A community reply about usage rights: plus 25 percent for 90 days, plus 40 percent for a year"
+            >
+              <div className="cc-reply__head">
+                <span className="cc-chip">Rates &amp; contracts</span>
+                <span className="cc-chip">7 replies</span>
+              </div>
+              <p className="cc-reply__body">
+                “I quote usage as +25% for 90 days, +40% for a year. Never free.”
+              </p>
+              <div className="cc-reply__rows">
+                <div>
+                  <span>Usage, 90 days</span>
+                  <b>+25%</b>
+                </div>
+                <div>
+                  <span>Renewal, one year</span>
+                  <b>+40%</b>
+                </div>
+              </div>
+              <div className="cc-reply__author">
+                <span
+                  className="cc-ava cc-ava--sm"
+                  style={{ background: tint(18, 55, 90), color: tintStrong(18, 45, 28) }}
+                  aria-hidden="true"
+                >
+                  TM
+                </span>
+                <div>
+                  <b>Thandiwe Moyo</b>
+                  <small>Fashion &amp; Style · Harare</small>
+                </div>
+              </div>
+            </aside>
           </div>
         </div>
       </section>

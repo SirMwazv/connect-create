@@ -1,27 +1,76 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-type="software" data-radius="round" data-ground="sky" data-buttons="pill" data-motion>
   <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Connect&Create — where Zimbabwean brands meet creators</title>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>Connect&Create: creator marketplace for Zimbabwean brands</title>
     <meta
       name="description"
-      content="Connect&Create is Zimbabwe's collaboration marketplace for brands and content creators: discover creators in Harare, Bulawayo and beyond, post USD briefs, and track every collaboration."
+      content="Post a USD brief, compare Zimbabwean creators by niche, city and rate, and track every collaboration from invite to invoice."
     />
-    <meta name="theme-color" content="#F6F2EA" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Connect&Create: creator marketplace for Zimbabwean brands" />
+    <meta
+      property="og:description"
+      content="Post a USD brief, compare Zimbabwean creators by niche, city and rate, and track every collaboration from invite to invoice."
+    />
+    <meta property="og:image" content="/share.jpg" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="site-kind" content="software" />
+    <meta name="page-type" content="software" />
+    <meta name="theme-color" content="#eef0f3" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..700;1,9..144,300..700&family=Inter:wght@400;500;600;700&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Host+Grotesk:wght@400..700&family=JetBrains+Mono:wght@400..500&display=swap"
       rel="stylesheet"
     />
-    <link
-      rel="icon"
-      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2316130F'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' font-family='Georgia,serif' font-size='40' fill='%23F6F2EA'%3E%26%3C/text%3E%3C/svg%3E"
-    />
+    <link rel="stylesheet" href="/taste/system.css" />
+    <link rel="stylesheet" href="/taste/ui/cards.css" />
+    <link rel="stylesheet" href="/taste/motion/motion.css" />
+    <link rel="stylesheet" href="/taste/backgrounds/backgrounds.css" />
+    <link rel="stylesheet" href="/taste/layout/layout.css" />
+    <link rel="stylesheet" href="/taste/icons/icon.css" />
+    <style>
+      :root {
+        --p-bg: #eef0f3;
+        --p-surface: #e2e5ea;
+        --p-ink: #0b0c0e;
+        --p-muted: #5d6470;
+        --p-accent: #1f2de6;
+        --p-accent-ink: #ffffff;
+        --p-action: #1f2de6;
+        --p-action-ink: #ffffff;
+        --p-inv-bg: #0b0c0e;
+        --p-inv-surface: #17181a;
+        --p-inv-ink: #eef0f3;
+        --p-inv-muted: #8e8f92;
+        --p-inv-accent: #eef0f3;
+        --p-inv-accent-ink: #0b0c0e;
+        --p-inv-action: #eef0f3;
+        --p-inv-action-ink: #0b0c0e;
+        --font-display: "Host Grotesk", system-ui, sans-serif;
+        --font-text: "Host Grotesk", system-ui, sans-serif;
+        --font-mono: "JetBrains Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+        --display-weight: 500;
+        --display-tracking: -0.035em;
+        --display-tracking-xl: -0.04em;
+      }
+    </style>
+    <script>
+      document.documentElement.classList.add("m-enter");
+      setTimeout(() => document.documentElement.classList.add("m-enter-done"), 700);
+    </script>
+    <script>
+      document.documentElement.classList.add("mo-js");
+      setTimeout(() => document.documentElement.classList.add("mo-safe"), 2500);
+    </script>
+    <link rel="modulepreload" href="/taste/moments/moments.js" />
+    <link rel="modulepreload" href="/taste/moments/lib.js" />
+    <link rel="modulepreload" href="/taste/moments/liquid-type/moment.js" />
   </head>
   <body>
     <div id="root"></div>
-    <script type="module" src="/src/main.jsx"></script>
-  </body>
+    <script type="module" src="/src/main.jsx"></script>  </body>
 </html>

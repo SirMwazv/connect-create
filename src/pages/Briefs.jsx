@@ -34,7 +34,7 @@ export default function Briefs() {
     .reduce((sum, brief) => sum + brief.budget, 0);
 
   return (
-    <section className="section shell">
+    <section className="page-section shell">
       <div className="page-head page-head-row">
         <div>
           <p className="kicker">Open briefs</p>
@@ -65,7 +65,7 @@ export default function Briefs() {
             <option key={item}>{item}</option>
           ))}
         </select>
-        <div className="tabs">
+        <div className="seg">
           {[
             ["open", "Open"],
             ["filled", "Filled"],
@@ -94,7 +94,7 @@ export default function Briefs() {
           </Link>
         </div>
       )}
-      <div className="grid grid-briefs">
+      <div className="cards-grid grid-briefs">
         {results.map((brief) => (
           <BriefCard key={brief.id} brief={brief} />
         ))}

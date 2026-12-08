@@ -20,14 +20,14 @@ export default function BriefDetail({ id }) {
 
   if (loading) {
     return (
-      <section className="section shell">
+      <section className="page-section shell">
         <Skeleton lines={6} />
       </section>
     );
   }
   if (error || !brief) {
     return (
-      <section className="section shell">
+      <section className="page-section shell">
         <ErrorState message={error || "Brief not found"} />
         <Link to="/briefs" className="btn btn-ink">
           Back to briefs
@@ -58,7 +58,7 @@ export default function BriefDetail({ id }) {
   };
 
   return (
-    <section className="section shell">
+    <section className="page-section shell">
       <button type="button" className="back-link" onClick={() => navigate("/briefs")}>
         ← All briefs
       </button>
@@ -88,18 +88,18 @@ export default function BriefDetail({ id }) {
             </div>
           </div>
 
-          <div className="panel">
-            <p className="panel-kicker">The brief</p>
+          <div className="pane">
+            <p className="pane-kicker">The brief</p>
             <p className="brief-body">{brief.description}</p>
-            <p className="panel-kicker spaced">Deliverables</p>
+            <p className="pane-kicker spaced">Deliverables</p>
             <p>{brief.deliverables}</p>
           </div>
 
-          <div className="panel">
-            <div className="panel-head-row">
+          <div className="pane">
+            <div className="pane-head-row">
               <div>
-                <p className="panel-kicker">Matched creators</p>
-                <h2 className="panel-title">Best fit for this budget and niche</h2>
+                <p className="pane-kicker">Matched creators</p>
+                <h2 className="pane-title">Best fit for this budget and niche</h2>
               </div>
               <span className="muted">{brief.matches.length} shown</span>
             </div>
@@ -149,8 +149,8 @@ export default function BriefDetail({ id }) {
         </div>
 
         <aside className="brief-side">
-          <div className="panel panel-tinted">
-            <p className="panel-kicker">Budget</p>
+          <div className="pane pane-tinted">
+            <p className="pane-kicker">Budget</p>
             <p className="rate-big">{money(brief.budget)}</p>
             <p className="muted">Fixed campaign fee. Usage rights negotiable.</p>
             <ul className="facts">
@@ -166,9 +166,9 @@ export default function BriefDetail({ id }) {
             </Link>
           </div>
 
-          <div className="panel">
-            <p className="panel-kicker">About the brand</p>
-            <h3 className="panel-title">{brief.brand_name}</h3>
+          <div className="pane">
+            <p className="pane-kicker">About the brand</p>
+            <h3 className="pane-title">{brief.brand_name}</h3>
             <p className="muted">{brief.brand_values}</p>
             <p className="muted">
               <strong>Audience:</strong> {brief.brand_audience}

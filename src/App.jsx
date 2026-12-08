@@ -1,6 +1,4 @@
-import { useEffect } from "react";
 import { Link, RouterProvider, useRouter } from "./lib/router.jsx";
-import { usePersona } from "./lib/api.js";
 import Home from "./pages/Home.jsx";
 import Creators from "./pages/Creators.jsx";
 import CreatorDetail from "./pages/CreatorDetail.jsx";
@@ -17,90 +15,214 @@ const NAV = [
   { to: "/creators", label: "Creators" },
   { to: "/brands", label: "Brands" },
   { to: "/briefs", label: "Briefs" },
-  { to: "/collabs", label: "Collaborations" },
+  { to: "/collabs", label: "Pipeline" },
   { to: "/community", label: "Community" },
 ];
 
-function Header({ persona, setPersona }) {
+function Mark() {
+  return <span className="mark" data-mark="dots" aria-hidden="true" />;
+}
+
+function Header() {
   const { path } = useRouter();
   return (
-    <header className="site-header">
-      <div className="shell header-inner">
-        <Link to="/" className="wordmark">
-          Connect<span className="amp">&amp;</span>Create
+    <header className="nav">
+      <div className="wrap nav__bar">
+        <a className="skip-link" href="#top">
+          Skip to content
+        </a>
+        <Link className="nav__logo" to="/">
+          <Mark />
+          Connect&amp;Create
         </Link>
-        <nav className="nav">
-          {NAV.map((item) => (
-            <Link
-              key={item.to}
-              to={item.to}
-              className={`nav-link ${path.startsWith(item.to) ? "is-active" : ""}`}
-            >
-              {item.label}
+        <nav className="nav__links" aria-label="Main">
+          <div className="nav__item">
+            <Link className="nav__link" to="/creators" aria-current={path.startsWith("/creators") ? "page" : undefined}>
+              Creators
+              <svg className="chev" viewBox="0 0 12 12" aria-hidden="true">
+                <path d="M3 4.5l3 3 3-3" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
+              </svg>
             </Link>
+            <div className="nav__menu">
+              <div className="wrap grid">
+                <div className="menu-col span-3">
+                  <p className="t-label">Discover</p>
+                  <Link to="/creators">
+                    All creators<span>Niche, city, platform, rate</span>
+                  </Link>
+                  <Link to="/creators">
+                    Beauty and skincare<span>Filtered to the niche</span>
+                  </Link>
+                  <Link to="/creators">
+                    Available now<span>Open slots this month</span>
+                  </Link>
+                </div>
+                <div className="menu-col span-3">
+                  <p className="t-label">Work</p>
+                  <Link to="/briefs">
+                    Open briefs<span>Budgets published in USD</span>
+                  </Link>
+                  <Link to="/collabs">
+                    Collaboration pipeline<span>Invite to paid</span>
+                  </Link>
+                </div>
+                <Link className="menu-card span-3 start-10" to="/creators">
+                  <div className="panel">
+                    <div className="cc-menu-frag" aria-hidden="true">
+                      <span className="cc-menu-frag__name">Thandiwe Moyo</span>
+                      <span className="cc-menu-frag__meta">Fashion &amp; Style · Harare</span>
+                      <span className="cc-menu-frag__rate">$120–$420</span>
+                    </div>
+                  </div>
+                  <span className="t-card">15 creators</span>
+                  <span className="t-small muted">Six cities, twelve niches</span>
+                </Link>
+              </div>
+            </div>
+          </div>
+          {NAV.slice(1).map((item) => (
+            <div className="nav__item" key={item.to}>
+              <Link
+                className="nav__link"
+                to={item.to}
+                aria-current={path.startsWith(item.to) ? "page" : undefined}
+              >
+                {item.label}
+              </Link>
+            </div>
           ))}
         </nav>
-        <div className="header-side">
-          <div className="persona" role="group" aria-label="Demo perspective">
-            <button
-              type="button"
-              className={persona === "brand" ? "is-on" : ""}
-              onClick={() => setPersona("brand")}
-            >
-              Brand
-            </button>
-            <button
-              type="button"
-              className={persona === "creator" ? "is-on" : ""}
-              onClick={() => setPersona("creator")}
-            >
-              Creator
-            </button>
-          </div>
-          <Link to="/briefs/new" className="btn btn-accent btn-sm">
+        <div className="nav__actions">
+          <Link className="btn btn--primary" to="/briefs/new">
             Post a brief
           </Link>
         </div>
+        <button className="nav__toggle" type="button" aria-expanded="false" aria-label="Menu">
+          <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true">
+            <path d="M2 5h14M2 13h14" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" />
+          </svg>
+        </button>
       </div>
     </header>
   );
 }
 
-function Footer() {
+function ClosingFooter() {
   return (
-    <footer className="site-footer">
-      <div className="shell footer-inner">
-        <div>
-          <p className="wordmark wordmark-footer">
-            Connect<span className="amp">&amp;</span>Create
-          </p>
-          <p className="footer-copy">
-            Bridging the divide between Zimbabwean businesses and creators. Built in Harare — a
-            working MVP demo where every collaboration, brief and thread is stored in Cloudflare D1.
+    <footer className="footer closing" id="contact" aria-labelledby="close-h">
+      <div className="wrap">
+        <div className="closing__cta close--word">
+          <div className="section-head--split">
+            <div>
+              <h2 id="close-h">Post a brief, get matched.</h2>
+              <p className="t-lead">Free to post. Creators see it in the open feed immediately.</p>
+            </div>
+            <Link className="btn btn--primary" to="/briefs/new">
+              Post a brief
+              <svg className="m-arrow" viewBox="0 0 12 12" aria-hidden="true">
+                <path className="m-arrow__stem" d="M1 6h8" />
+                <path className="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5" />
+              </svg>
+            </Link>
+          </div>
+          <p className="close__word" aria-hidden="true">
+            Connect&amp;Create
           </p>
         </div>
-        <div className="footer-links">
-          <Link to="/creators">Find creators</Link>
-          <Link to="/briefs">Open briefs</Link>
-          <Link to="/community">Community</Link>
-          <Link to="/briefs/new">Post a brief</Link>
+        <div className="closing__links">
+          <div className="grid">
+            <div className="span-4 stack-4">
+              <Link className="nav__logo" to="/">
+                <Mark />
+                Connect&amp;Create
+              </Link>
+              <p className="footer__lede">
+                A creator marketplace for Zimbabwean brands, priced in USD.
+              </p>
+            </div>
+            <div className="span-2 footer__col">
+              <h3>Creators</h3>
+              <ul>
+                <li>
+                  <Link to="/creators">Browse creators</Link>
+                </li>
+                <li>
+                  <Link to="/brands">Brands hiring</Link>
+                </li>
+              </ul>
+            </div>
+            <div className="span-2 footer__col">
+              <h3>Work</h3>
+              <ul>
+                <li>
+                  <Link to="/briefs">Open briefs</Link>
+                </li>
+                <li>
+                  <Link to="/collabs">Pipeline</Link>
+                </li>
+              </ul>
+            </div>
+            <div className="span-2 footer__col">
+              <h3>Community</h3>
+              <ul>
+                <li>
+                  <Link to="/community">Threads</Link>
+                </li>
+                <li>
+                  <Link to="/briefs/new">Post a brief</Link>
+                </li>
+              </ul>
+            </div>
+            <div className="span-2 footer__col">
+              <h3>Demo</h3>
+              <ul>
+                <li>
+                  <Link to="/collabs">See the pipeline</Link>
+                </li>
+                <li>
+                  <Link to="/community">Ask a question</Link>
+                </li>
+              </ul>
+            </div>
+          </div>
+          <div className="footer__legal">
+            <span>© 2026 Connect&amp;Create</span>
+            <span>Harare, Zimbabwe</span>
+          </div>
         </div>
       </div>
     </footer>
   );
 }
 
-function Routes({ persona, setPersona }) {
+function CompactFooter() {
+  return (
+    <footer className="cc-footer">
+      <div className="wrap cc-footer__inner">
+        <Link className="nav__logo" to="/">
+          <Mark />
+          Connect&amp;Create
+        </Link>
+        <p className="t-small muted">A creator marketplace for Zimbabwean brands, priced in USD.</p>
+        <div className="cc-footer__links">
+          <Link to="/creators">Creators</Link>
+          <Link to="/briefs">Briefs</Link>
+          <Link to="/collabs">Pipeline</Link>
+          <Link to="/community">Community</Link>
+        </div>
+      </div>
+    </footer>
+  );
+}
+
+function Routes() {
   const { path } = useRouter();
   const parts = path.split("/").filter(Boolean);
   const [section, id] = parts;
 
-  useEffect(() => {
-    document.title = "Connect&Create — where Zimbabwean brands meet creators";
-  }, []);
-
   let page;
-  if (!section) page = <Home persona={persona} setPersona={setPersona} />;
+  let appView = false;
+  if (!section) page = <Home />;
   else if (section === "creators" && !id) page = <Creators />;
   else if (section === "creators") page = <CreatorDetail id={id} />;
   else if (section === "brands" && !id) page = <Brands />;
@@ -111,27 +233,38 @@ function Routes({ persona, setPersona }) {
   else if (section === "collabs") page = <Collabs />;
   else if (section === "community" && !id) page = <Community />;
   else if (section === "community") page = <ThreadDetail id={id} />;
-  else
+  else {
+    appView = true;
     page = (
-      <section className="section shell">
-        <p className="kicker">404</p>
-        <h1 className="page-title">This page doesn&apos;t exist yet.</h1>
-        <Link to="/" className="btn btn-ink">
-          Back to discovery
-        </Link>
+      <section className="page-section">
+        <div className="wrap">
+          <p className="t-label muted">404</p>
+          <h1 className="page-title">This page doesn't exist yet.</h1>
+          <Link to="/" className="btn btn--primary">
+            Go to discovery
+          </Link>
+        </div>
       </section>
     );
+  }
 
-  return <main>{page}</main>;
+  if (section && !appView) appView = true;
+
+  return (
+    <>
+      <main id="top" className={appView ? "app-main" : undefined}>
+        {appView ? <div className="app-view">{page}</div> : page}
+      </main>
+      {path === "/" ? <ClosingFooter /> : <CompactFooter />}
+    </>
+  );
 }
 
 function AppShell() {
-  const [persona, setPersona] = usePersona();
   return (
     <>
-      <Header persona={persona} setPersona={setPersona} />
-      <Routes persona={persona} setPersona={setPersona} />
-      <Footer />
+      <Header />
+      <Routes />
     </>
   );
 }

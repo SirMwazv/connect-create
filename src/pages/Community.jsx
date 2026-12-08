@@ -46,7 +46,7 @@ export default function Community() {
   };
 
   return (
-    <section className="section shell">
+    <section className="page-section shell">
       <div className="page-head page-head-row">
         <div>
           <p className="kicker">Community</p>
@@ -69,8 +69,8 @@ export default function Community() {
       </div>
 
       {showForm && (
-        <form className="panel thread-form" onSubmit={submit}>
-          <div className="field-row">
+        <form className="pane thread-form" onSubmit={submit}>
+          <div className="form-grid">
             <Field label="Your name">
               <input
                 value={form.author}
@@ -113,7 +113,7 @@ export default function Community() {
         </form>
       )}
 
-      <div className="tabs tabs-standalone">
+      <div className="seg tabs-standalone">
         {CATEGORIES.map((item) => (
           <button
             key={item}

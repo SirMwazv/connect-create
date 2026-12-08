@@ -20,6 +20,10 @@ All rates, budgets and pipeline values are in **USD** — creators in Harare, Bu
 
 Matching scores are computed on the server from niche match, city, budget fit and availability.
 
+## Design
+
+The public site and app surfaces use the [design-taste-frontend](https://github.com/Leonxlnx/taste-skill) kit (tasteskill 2.5), vendored under `public/taste/`: Host Grotesk with JetBrains Mono, a cool-grey and cobalt palette, pill buttons, one section per screen on the landing page, a UI-collage hero, a liquid-type statement moment, and the kit's motion layer for hover, press and the hero entrance. Copy is written to the kit's rules (category-first h1, one hard fact on the first screen, verb-and-object buttons).
+
 ## Stack
 
 - **Frontend:** React 18 + Vite, hand-written CSS (no UI framework)

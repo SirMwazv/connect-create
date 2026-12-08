@@ -9,14 +9,14 @@ export default function BrandDetail({ id }) {
 
   if (loading) {
     return (
-      <section className="section shell">
+      <section className="page-section shell">
         <Skeleton lines={6} />
       </section>
     );
   }
   if (error || !brand) {
     return (
-      <section className="section shell">
+      <section className="page-section shell">
         <ErrorState message={error || "Brand not found"} />
         <Link to="/brands" className="btn btn-ink">
           Back to brands
@@ -26,7 +26,7 @@ export default function BrandDetail({ id }) {
   }
 
   return (
-    <section className="section shell">
+    <section className="page-section shell">
       <button type="button" className="back-link" onClick={() => navigate("/brands")}>
         ← All brands
       </button>
@@ -46,16 +46,16 @@ export default function BrandDetail({ id }) {
       </div>
 
       <div className="brand-facts">
-        <div className="panel">
-          <p className="panel-kicker">Values</p>
+        <div className="pane">
+          <p className="pane-kicker">Values</p>
           <p>{brand.brand_values}</p>
         </div>
-        <div className="panel">
-          <p className="panel-kicker">Target audience</p>
+        <div className="pane">
+          <p className="pane-kicker">Target audience</p>
           <p>{brand.audience}</p>
         </div>
-        <div className="panel">
-          <p className="panel-kicker">Collaboration goals</p>
+        <div className="pane">
+          <p className="pane-kicker">Collaboration goals</p>
           <p>{brand.goals}</p>
         </div>
       </div>
@@ -70,7 +70,7 @@ export default function BrandDetail({ id }) {
         </Link>
       </div>
 
-      <div className="grid grid-briefs">
+      <div className="cards-grid grid-briefs">
         {brand.briefs.map((brief) => (
           <BriefCard
             key={brief.id}

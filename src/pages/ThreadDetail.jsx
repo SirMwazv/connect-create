@@ -39,14 +39,14 @@ export default function ThreadDetail({ id }) {
 
   if (loading) {
     return (
-      <section className="section shell">
+      <section className="page-section shell">
         <Skeleton lines={6} />
       </section>
     );
   }
   if (error || !thread) {
     return (
-      <section className="section shell">
+      <section className="page-section shell">
         <ErrorState message={error || "Thread not found"} />
         <Link to="/community" className="btn btn-ink">
           Back to community
@@ -56,7 +56,7 @@ export default function ThreadDetail({ id }) {
   }
 
   return (
-    <section className="section shell">
+    <section className="page-section shell">
       <button type="button" className="back-link" onClick={() => navigate("/community")}>
         ← Community
       </button>
@@ -92,16 +92,16 @@ export default function ThreadDetail({ id }) {
         ))}
       </div>
 
-      <form className="panel reply-form" onSubmit={submit}>
-        <p className="panel-kicker">Add your take</p>
-        <div className="field-row">
-          <label className="field">
-            <span className="field-label">Your name</span>
+      <form className="pane reply-form" onSubmit={submit}>
+        <p className="pane-kicker">Add your take</p>
+        <div className="form-grid">
+          <label className="form-row">
+            <span className="form-label">Your name</span>
             <input value={author} onChange={(event) => setAuthor(event.target.value)} maxLength={60} />
           </label>
         </div>
-        <label className="field">
-          <span className="field-label">Reply</span>
+        <label className="form-row">
+          <span className="form-label">Reply</span>
           <textarea
             value={reply}
             onChange={(event) => setReply(event.target.value)}
