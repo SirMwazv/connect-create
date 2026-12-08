@@ -23,7 +23,7 @@ function Hero({ persona, setPersona, stats }) {
       <div className="shell hero-grid">
         <div className="hero-copy">
           <p className="kicker">
-            <span className="kicker-dot" /> The creator economy, connected
+            <span className="kicker-dot" /> Zimbabwe's creator economy, connected
           </p>
           <h1 className="hero-title">
             Where brands meet the creators who{" "}
@@ -31,8 +31,8 @@ function Hero({ persona, setPersona, stats }) {
           </h1>
           <p className="hero-sub">
             {persona === "brand"
-              ? "Find vetted creators by niche, city and budget, post a brief in minutes, and track every collaboration from first invite to final invoice."
-              : "Get discovered by brands that are hiring right now. Show your work, publish your rates, and run every collaboration without chasing email."}
+              ? "Find vetted creators by niche, city and budget — from Harare to Victoria Falls — post a brief in minutes, and track every collaboration from first invite to final invoice."
+              : "Get discovered by Zimbabwean brands that are hiring right now. Show your work, publish your USD rates, and run every collaboration without chasing email."}
           </p>
           <div className="hero-actions">
             <Link to={persona === "brand" ? "/creators" : "/briefs"} className="btn btn-ink">
@@ -81,10 +81,10 @@ function Hero({ persona, setPersona, stats }) {
         <div className="hero-art" aria-hidden="true">
           <div className="hero-card hero-card-back">
             <div className="hero-card-row">
-              <Avatar name="Aisha Bello" hue={30} size={40} />
+              <Avatar name="Rudo Chikafu" hue={30} size={40} />
               <div>
-                <p className="hero-card-name">Aisha Bello</p>
-                <p className="hero-card-meta">Food & Recipes · Lagos</p>
+                <p className="hero-card-name">Rudo Chikafu</p>
+                <p className="hero-card-meta">Food & Recipes · Harare</p>
               </div>
             </div>
             <div className="hero-card-bars">
@@ -92,7 +92,6 @@ function Hero({ persona, setPersona, stats }) {
               <span style={{ width: "64%" }} />
               <span style={{ width: "74%" }} />
             </div>
-            <p className="hero-card-foot">1.2M audience · R20K–55K</p>
           </div>
 
           <div className="hero-card hero-card-front">
@@ -100,7 +99,7 @@ function Hero({ persona, setPersona, stats }) {
               <Avatar name="Thandiwe Moyo" hue={18} size={44} />
               <div>
                 <p className="hero-card-name">Thandiwe Moyo</p>
-                <p className="hero-card-meta">Fashion & Style · Cape Town</p>
+                <p className="hero-card-meta">Fashion & Style · Harare</p>
               </div>
               <span className="hero-match">92% match</span>
             </div>
@@ -160,7 +159,7 @@ export default function Home({ persona, setPersona }) {
           <span>·</span>
           <strong>home</strong>
           <span>·</span>
-          <strong>travel</strong>
+          <strong>tourism</strong>
         </div>
       </section>
 
@@ -297,7 +296,7 @@ export default function Home({ persona, setPersona }) {
         <div className="mini-stats">
           <div>
             <span className="mini-stat-value">{stats ? compact(stats.open_value) : "—"}</span>
-            <span className="mini-stat-label">rand in open briefs</span>
+            <span className="mini-stat-label">USD in open briefs</span>
           </div>
           <div>
             <span className="mini-stat-value">{stats?.brands ?? "—"}</span>

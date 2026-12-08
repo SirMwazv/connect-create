@@ -9,7 +9,7 @@ export default function Creators() {
   const [niche, setNiche] = useState("");
   const [platform, setPlatform] = useState("");
   const [location, setLocation] = useState("");
-  const [maxRate, setMaxRate] = useState(60000);
+  const [maxRate, setMaxRate] = useState(5000);
   const [sort, setSort] = useState("followers");
   const [openOnly, setOpenOnly] = useState(false);
 
@@ -40,7 +40,7 @@ export default function Creators() {
     setNiche("");
     setPlatform("");
     setLocation("");
-    setMaxRate(60000);
+    setMaxRate(5000);
     setOpenOnly(false);
     setSort("followers");
   };
@@ -104,9 +104,9 @@ export default function Creators() {
           <span>Rate ceiling {money(maxRate)}</span>
           <input
             type="range"
-            min="2500"
-            max="60000"
-            step="2500"
+            min="50"
+            max="5000"
+            step="50"
             value={maxRate}
             onChange={(event) => setMaxRate(Number(event.target.value))}
           />

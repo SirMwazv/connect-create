@@ -2,7 +2,7 @@ export const NBSP = "\u00a0";
 
 export function money(value) {
   if (value == null) return "—";
-  return `R${Number(value).toLocaleString("en-ZA")}`;
+  return `$${Number(value).toLocaleString("en-US")}`;
 }
 
 export function compact(value) {

@@ -75,8 +75,8 @@ function Footer() {
             Connect<span className="amp">&amp;</span>Create
           </p>
           <p className="footer-copy">
-            Bridging the divide between businesses and creators. A working MVP demo — every
-            collaboration, brief and thread is stored in Cloudflare D1.
+            Bridging the divide between Zimbabwean businesses and creators. Built in Harare — a
+            working MVP demo where every collaboration, brief and thread is stored in Cloudflare D1.
           </p>
         </div>
         <div className="footer-links">
@@ -96,7 +96,7 @@ function Routes({ persona, setPersona }) {
   const [section, id] = parts;
 
   useEffect(() => {
-    document.title = "Connect&Create — where brands meet creators";
+    document.title = "Connect&Create — where Zimbabwean brands meet creators";
   }, []);
 
   let page;

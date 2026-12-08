@@ -1,16 +1,18 @@
 # Connect&Create
 
-A marketplace that connects **brands** with **content creators**. Built as a working MVP from the Connect&Create business proposal: instead of a slide deck, a live product you can click through.
+A marketplace that connects **Zimbabwean brands** with **content creators**. Built as a working MVP from the Connect&Create business proposal: instead of a slide deck, a live product you can click through.
 
 **Live:** https://connect-create.mwazvitam.workers.dev
+
+All rates, budgets and pipeline values are in **USD** — creators in Harare, Bulawayo, Mutare, Gweru, Victoria Falls, Chitungwiza and remote.
 
 ## What's in it
 
 | Surface | What it does |
 | --- | --- |
 | **Discover** | Featured creators and open briefs, with a brand/creator lens toggle |
-| **Creators** | 15 seeded profiles, search + filters for niche, city, platform, rate ceiling and availability, sortable |
-| **Creator profile** | Portfolio case studies with results, rate card, availability, collaboration history, invite-to-brief flow |
+| **Creators** | 15 seeded Zimbabwean profiles, search + filters for niche, city, platform, rate ceiling and availability, sortable |
+| **Creator profile** | Portfolio case studies with results, USD rate card, availability, collaboration history, invite-to-brief flow |
 | **Brands** | Brand profiles with values, target audience and collaboration goals; open briefs per brand |
 | **Briefs** | Browse/filter briefs, post a new brief, see matched creators ranked by fit |
 | **Collaborations** | Kanban pipeline across Invited → Negotiating → In progress → Delivered → Paid, persisted server-side |
@@ -29,7 +31,7 @@ Matching scores are computed on the server from niche match, city, budget fit an
 
 ```bash
 npm install
-npm run db:migrate:local   # create local D1 schema + demo data
+npm run db:migrate:local   # create local D1 schema + Zimbabwe demo data
 npm run dev:api            # Worker on :8787
 npm run dev                # Vite on :5173, proxies /api -> :8787
 ```
@@ -42,7 +44,7 @@ npm run db:migrate:remote                      # apply schema + seed
 npm run deploy                                 # vite build + wrangler deploy
 ```
 
-`wrangler.jsonc` serves `dist/` as SPA assets and routes `/api/*` to the Worker first. Static assets are free; the API and D1 run on the Workers free plan.
+`wrangler.jsonc` already points at the live D1 database for this deployment. It serves `dist/` as SPA assets and routes `/api/*` to the Worker first. Static assets are free; the API and D1 run on the Workers free plan.
 
 ## API
 
@@ -64,13 +66,15 @@ There is no auth in the MVP: it is a demo surface with seeded personas. The same
 
 ## Data model
 
-`creators` · `creator_work` · `brands` · `briefs` · `collabs` · `threads` · `posts` — see `migrations/0001_init.sql`, which also contains the demo seed data.
+`creators` · `creator_work` · `brands` · `briefs` · `collabs` · `threads` · `posts` — see `migrations/0001_init.sql`, which also contains the Zimbabwe demo seed data.
+
+Seeded brands: Nhaka Skincare, Zambezi Roast, Mosi Bank, Nyati Athletics, Imba Homes, Sarura Mobile.
 
 ## Demo script
 
 1. **Discover** — flip the Brand/Creator toggle on the landing page.
-2. **Creators** — filter Beauty & Skincare, open a profile, note the portfolio and rate card.
-3. **Briefs** — open *Winter barrier-repair campaign*, see match scores, invite a creator.
+2. **Creators** — filter Beauty & Skincare, open a profile, note the portfolio and USD rate card.
+3. **Briefs** — open *December barrier-repair campaign*, see match scores, invite a creator.
 4. **Collaborations** — move that creator up the pipeline; reload to prove it persisted.
-5. **Post a brief** — publish your own; it joins the feed and gets its own match list.
+5. **Post a brief** — publish your own in USD; it joins the feed and gets its own match list.
 6. **Community** — start a thread, reply to it.

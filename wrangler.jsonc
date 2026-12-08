@@ -13,7 +13,7 @@
     {
       "binding": "DB",
       "database_name": "connect-create",
-      "database_id": "480d2b13-be59-4967-940d-8b7051bbf8cb",
+      "database_id": "8bf4561f-00e9-48f0-9def-4857a03c2d06",
       "migrations_dir": "migrations"
     }
   ],

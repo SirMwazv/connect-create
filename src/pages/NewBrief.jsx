@@ -7,7 +7,7 @@ const INITIAL = {
   brand_id: "",
   title: "",
   niche: "Beauty & Skincare",
-  budget: 20000,
+  budget: 2500,
   timeline: "4 weeks",
   deliverables: "2 short videos + 1 carousel",
   description: "",
@@ -84,12 +84,12 @@ export default function NewBrief() {
                 ))}
               </select>
             </Field>
-            <Field label="Budget (ZAR)">
+            <Field label="Budget (USD)">
               <input
                 name="budget"
                 type="number"
-                min="500"
-                step="500"
+                min="100"
+                step="100"
                 value={form.budget}
                 onChange={set("budget")}
                 required

@@ -79,7 +79,7 @@ function scoreCreator(creator, brief, invited) {
   }
   if (creator.rate_min <= brief.budget) {
     score += 25;
-    reasons.push(`Rate fits the R${brief.budget.toLocaleString("en-ZA")} budget`);
+    reasons.push(`Rate fits the $${brief.budget.toLocaleString("en-US")} budget`);
   } else if (creator.rate_min <= brief.budget * 1.25) {
     score += 10;
     reasons.push("Rate is close to budget");
@@ -188,7 +188,7 @@ async function route(request, env, url) {
     const budget = num(body.budget);
     if (title.length < 3) return fail("Brief needs a title");
     if (!NICHES.includes(niche)) return fail("Choose a valid niche");
-    if (budget < 500) return fail("Budget must be at least R500");
+    if (budget < 100) return fail("Budget must be at least $100");
     const briefId = uid("brf");
     await env.DB.prepare(
       `INSERT INTO briefs (id, brand_id, title, niche, budget, timeline, deliverables, description, status, created_at)

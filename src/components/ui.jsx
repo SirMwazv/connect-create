@@ -18,17 +18,16 @@ export const NICHES = [
 
 export const PLATFORMS = ["Instagram", "TikTok", "YouTube", "LinkedIn", "Twitch"];
 export const LOCATIONS = [
-  "Cape Town",
-  "Johannesburg",
-  "Durban",
-  "Pretoria",
-  "Nairobi",
-  "Lagos",
-  "Accra",
   "Harare",
-  "Abuja",
   "Bulawayo",
-  "London",
+  "Mutare",
+  "Gweru",
+  "Victoria Falls",
+  "Masvingo",
+  "Chitungwiza",
+  "Kwekwe",
+  "Kadoma",
+  "Marondera",
   "Remote",
 ];
 
